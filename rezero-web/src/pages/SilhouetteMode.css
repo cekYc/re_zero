@@ -1,0 +1,115 @@
+.silhouette-mode {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem 0;
+}
+
+.silhouette-container {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.silhouette-card {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.game-title {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  color: var(--accent-primary);
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.silhouette-img-wrap {
+  width: 200px;
+  height: 280px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 2.5rem;
+  position: relative;
+}
+
+/* 
+  To create a silhouette, we drop brightness to 0 and contrast to high, 
+  so it becomes completely black/dark. Since it's a dark mode app, maybe 
+  drop-shadow it so it stands out.
+*/
+.silhouette-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  transition: all 0.8s ease-in-out;
+}
+
+.silhouette-img.hidden-silhouette {
+  filter: blur(15px) grayscale(100%) brightness(0.4) contrast(1.2);
+  transform: scale(1.1); /* To prevent blurred edges from showing container background */
+}
+
+.silhouette-img.revealed {
+  filter: none;
+  filter: drop-shadow(0 0 15px rgba(138, 120, 228, 0.4));
+}
+
+.silhouette-options {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.sil-opt-btn {
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-family: var(--font-sans);
+  text-align: center;
+  transition: all 0.2s;
+  cursor: pointer;
+  border: 1px solid var(--border-medium);
+}
+
+.sil-opt-btn:not(:disabled):hover {
+  background: rgba(138, 120, 228, 0.2);
+  border-color: var(--accent-primary);
+  transform: translateY(-2px);
+}
+
+.sil-opt-btn.correct {
+  background: rgba(74, 222, 128, 0.15);
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.sil-opt-btn.wrong {
+  background: rgba(248, 113, 113, 0.15);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.sil-opt-btn.disabled:not(.correct):not(.wrong) {
+  opacity: 0.4;
+}
+
+.sil-result-area {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 500px) {
+  .silhouette-options {
+    grid-template-columns: 1fr;
+  }
+}
